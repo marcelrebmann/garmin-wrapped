@@ -552,6 +552,7 @@ def analyse(raw, year, end, plan):
     M["gaps"], M["streak"], M["consec"] = gaps, best, consec
     cand = [(x.dur_s.sum(), gn) for gn, x in a.groupby("grp") if gn not in ("Laufen", "Sonstige") and len(x) >= 5]
     M["focus"] = [gn for _h, gn in sorted(cand, reverse=True)[:2]]
+    M["focus_main"] = bool(M["focus"]) and M["focus"][0] in (M["top_n"], M["top_h"])
     wk = a.set_index("start").resample("W-MON", label="left", closed="left")["type"].size()
     M["weeks_act"], M["weeks_tot"] = int((wk > 0).sum()), int(len(wk))
     M["wk_run_best"] = r.set_index("start").resample("W-MON", label="left", closed="left")["km"].sum().max() if len(r) else None
@@ -1124,7 +1125,7 @@ def texts(M, D, name, args):
         T["h_fit"] = _("Dein Fitnessniveau", "Your fitness level")
         T["s2"] = _("Garmins Schätzwerte für deine Ausdauer.", "Garmin's estimates for your endurance.")
     T["focus_sections"] = focus_sections(M)
-    T["focus_nav"] = "".join(f'<a href="#{"hauptsport" if i == 0 else f"hauptsport{i + 1}"}">{_("Hauptsport", "Main sport") if i == 0 else disp(g_)}</a>' for i, g_ in enumerate(M["focus"]))
+    T["focus_nav"] = "".join(f'<a href="#{"hauptsport" if i == 0 else f"hauptsport{i + 1}"}">{_("Hauptsport", "Main sport") if i == 0 and M["focus_main"] else disp(g_)}</a>' for i, g_ in enumerate(M["focus"]))
     return T
 
 
@@ -1175,8 +1176,8 @@ def focus_sections(M):
         x = a[a.grp == gn]
         n, h, km, elev = len(x), x.dur_s.sum() / 3600, x.km.sum(), x.elev.sum()
         share = h / M["hours"] * 100
-        is_main = gn in (M["top_n"], M["top_h"])
-        title = _(f"Dein Hauptsport: {disp(gn)}", f"Your main sport: {disp(gn)}") if is_main and idx == 0 else _(f"Auch wichtig: {disp(gn)}", f"Also important: {disp(gn)}")
+        main = M["focus_main"] and idx == 0
+        title = _(f"Dein Hauptsport: {disp(gn)}", f"Your main sport: {disp(gn)}") if main else _(f"Auch wichtig: {disp(gn)}", f"Also important: {disp(gn)}")
         sub = _(f"{n} Einheiten und {nf(h, 1)} Stunden, das sind {nf(share)} % deiner Bewegungszeit.", f"{n} activities and {nf(h, 1)} hours, that is {nf(share)} % of your active time.")
         big = [tile(str(n), _("Einheiten", "activities")), tile(nf(h, 1), _("Stunden", "hours")), tile(hms(x.dur_s.mean()), _("Ø Dauer pro Einheit", "average duration per activity"), ' style="font-size:clamp(18px,15cqw,34px)"')]
         if km >= 1:
@@ -1215,8 +1216,8 @@ def focus_sections(M):
         mlab = [MON_S[m - 1] for m in mh.index]
         wlab = [w[:2] if LANG == "de" else w[:3] for w in WD_L]
         out.append(
-            f'<section id="{sid}" class="focus" data-nav="{_("Hauptsport", "Main sport") if idx == 0 else disp(gn)}">\n'
-            f'  <div class="sec-k">00 · {_("Dein Hauptsport", "Your main sport") if idx == 0 else _("Weiterer Sport", "Another sport")}</div>\n  <h2>{title}</h2>\n  <p class="sub">{sub}</p>\n'
+            f'<section id="{sid}" class="focus" data-nav="{disp(gn)}">\n'
+            f'  <div class="sec-k">00 · {_("Dein Hauptsport", "Your main sport") if main else _("Weiterer Sport", "Another sport")}</div>\n  <h2>{title}</h2>\n  <p class="sub">{sub}</p>\n'
             f'  <div class="card"><div class="big" style="margin-top:0">{"".join(big)}</div></div>\n'
             f'  <div class="cols" style="margin-top:14px">\n'
             f'    <div class="card"><div class="row-h"><h3>{_("Stunden je Monat", "Hours per month")}</h3></div>{_bars_svg(mh.tolist(), mlab, col, _("Stunden", "hours"), _("Stunden je Monat", "Hours per month"))}<div class="take">{P(take_m)}</div></div>\n'

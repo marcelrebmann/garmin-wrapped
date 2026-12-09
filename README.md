@@ -15,6 +15,38 @@ Wintersport, Racket-Sportarten und Cardio haben eigene Gruppen. Für die ein ode
 (ab 5 Einheiten) gibt es ein eigenes Kapitel. Lauf-Auswertungen (Effizienz, Drift, Zonen) erscheinen nur bei mindestens
 3 Läufen ab 5 km. Kapitel ohne Daten werden ausgeblendet und die Nummerierung passt sich an.
 
+## Screenshots
+
+Die Bilder zeigen einen Beispielbericht mit anonymisierten und verrauschten Demo-Daten, keine echten Trainingsdaten.
+
+**Übersicht und Sportmix**
+
+![Übersicht und Sportmix](docs/screenshots/01-uebersicht.jpg)
+
+**Jahresverlauf und Hauptsport**
+
+![Jahresverlauf und Hauptsport](docs/screenshots/02-jahr-hauptsport.jpg)
+
+**Fitness und Effizienz**
+
+![Fitness und Effizienz](docs/screenshots/03-fitness.jpg)
+
+**Belastung und Intensität**
+
+![Belastung und Intensität](docs/screenshots/04-belastung.jpg)
+
+**Versteckte Muster**
+
+![Versteckte Muster](docs/screenshots/05-muster.jpg)
+
+**Regeneration und Alltag**
+
+![Regeneration und Alltag](docs/screenshots/06-erholung.jpg)
+
+**Sportler-Profil und Empfehlungen**
+
+![Sportler-Profil und Empfehlungen](docs/screenshots/07-profil-empfehlungen.jpg)
+
 ## Voraussetzungen
 
 - Python 3.12 oder neuer
