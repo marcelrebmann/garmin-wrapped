@@ -1,0 +1,4 @@
+garmin-connect-personal-api-python
+pandas
+numpy
+fitdecode

@@ -1,0 +1,19 @@
+# Zugangsdaten
+config.sh
+*.key
+.env
+
+# Abgerufene Rohdaten und erzeugte Berichte (enthalten persönliche Gesundheitsdaten)
+garmin_cache/
+garmin_wrapped_*.html
+
+# Python / Umgebung
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS / Editor
+.DS_Store
+.idea/
+.vscode/
